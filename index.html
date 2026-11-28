@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="AqroVision — Smart agriculture and agrometeorological monitoring platform">
   <title>AqroVision | Farmer Dashboard</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234F8B55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232E6B38%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.28%22%2F%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22url(%23g)%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2217%22%20fill%3D%22url(%23s)%22%20stroke%3D%22%23A9D3A9%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%222%22%2F%3E%3Cg%20transform%3D%22translate(12.83%2012.83)%20scale(1.6667)%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.15%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%2020A7%207%200%200%201%209.8%206.1C15.5%205%2017%204.48%2019%202c1%202%202%204.18%202%208%200%205.5-4.78%2010-10%2010Z%22%2F%3E%3Cpath%20d%3D%22M2%2021c0-3%201.85-5.36%205.08-6C9.5%2014.52%2012%2013%2013%2012%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta id="appThemeColor" name="theme-color" content="#173D2B">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -13337,6 +13341,22 @@
       }
     }
 
+    const FAVICON_PALETTES = {
+      default: { c1: '#4F8B55', c2: '#2E6B38', border: '#A9D3A9', themeLight: '#173D2B', themeDark: '#09140E' },
+      water:   { c1: '#0284C7', c2: '#0EA5E9', border: '#7DD3FC', themeLight: '#0C4A6E', themeDark: '#04101D' },
+      fire:    { c1: '#DC2626', c2: '#F59E0B', border: '#FDE047', themeLight: '#B91C1C', themeDark: '#140605' },
+      galaxy:  { c1: '#6D28D9', c2: '#C026D3', border: '#D8B4FE', themeLight: '#5B21B6', themeDark: '#030207' }
+    };
+
+    function updateAppFavicon(palette = S.palette, theme = S.theme) {
+      const p = FAVICON_PALETTES[palette] || FAVICON_PALETTES.default;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#g)"/><rect x="1" y="1" width="62" height="62" rx="17" fill="url(#s)" stroke="${p.border}" stroke-opacity=".48" stroke-width="2"/><g transform="translate(12.83 12.83) scale(1.6667)" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></g></svg>`;
+      const link = $('appFavicon');
+      if (link) link.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
+      const metaTheme = $('appThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? p.themeDark : p.themeLight);
+    }
+
     function applyTheme(theme = S.theme, palette = S.palette) {
       S.theme = theme === 'dark' ? 'dark' : 'light';
       if (['default', 'water', 'fire', 'galaxy'].includes(palette)) {
@@ -13345,6 +13365,7 @@
 
       document.documentElement.setAttribute('data-theme', S.theme);
       document.documentElement.setAttribute('data-palette', S.palette);
+      updateAppFavicon(S.palette, S.theme);
 
       if ($('themeLightBtn')) $('themeLightBtn').classList.toggle('active', S.theme === 'light');
       if ($('themeDarkBtn')) $('themeDarkBtn').classList.toggle('active', S.theme === 'dark');
